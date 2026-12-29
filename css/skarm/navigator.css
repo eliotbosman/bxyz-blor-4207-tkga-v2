@@ -1,0 +1,13 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.navigator {
+  --uppslag-halva: calc(2 * var(--uppslag-band) + var(--uppslag-luft) + var(--uppslag-falt));
+  --uppslag-spalter: calc(2 * var(--uppslag-halva));
+  --uppslag-vanster: calc(1 + var(--uppslag-band) + var(--uppslag-luft));
+  --uppslag-hoger: calc(1 + var(--uppslag-halva) + var(--uppslag-band));
+}
+
+.navigator__band,
+.navigator__galleri,
+.navigator__text {
+  grid-column: calc(1 + var(--uppslag-band) + var(--uppslag-luft)) / span calc(2 * var(--uppslag-falt) + 2 * var(--uppslag-band));
+}

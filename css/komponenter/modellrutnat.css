@@ -1,0 +1,46 @@
+.modellrutnat {
+  padding-inline: var(--kant-sektion);
+}
+
+.modellrutnat__falt {
+  display: grid;
+  grid-template: repeat(var(--modellrader), minmax(0, 1fr)) / repeat(var(--modellspalter), minmax(0, 1fr));
+  gap: var(--gutter);
+  block-size: max(0rem, calc((var(--falt-block) - var(--kant-start) - var(--kant-slut)) / var(--modellspalter) * var(--modellrader)));
+}
+
+.modellrutnat__ruta {
+  margin: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: var(--cell-fyllnad);
+}
+
+.modellrutnat__yta {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: clip;
+  background: var(--palett-papper);
+  color: var(--palett-svart);
+}
+
+.modellrutnat__yta > model-viewer {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.modellrutnat__yta > model-viewer::part(default-progress-bar) {
+  display: none;
+}
+
+.modellrutnat__yta > model-viewer:not(:defined),
+.modellrutnat__yta > model-viewer:defined + a {
+  display: none;
+}
+
+.modellrutnat__yta > a {
+  place-self: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+

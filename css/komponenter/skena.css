@@ -1,0 +1,32 @@
+.skena {
+  display: grid;
+  grid-template-columns: minmax(0, var(--skena-vanster, 1fr)) minmax(0, var(--skena-hoger, 1fr));
+  column-gap: var(--gutter);
+  block-size: var(--u);
+  margin: 0;
+  transition: grid-template-columns var(--rorelse-tid) var(--rorelse-gang);
+}
+
+.skena__halva {
+  display: flex;
+  gap: var(--baseline);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skena__vaxer {
+  flex: 1 1 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skena a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skena a:is(:hover, :focus-visible, [data-vald]) {
+  text-decoration: underline;
+}

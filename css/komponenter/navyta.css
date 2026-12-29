@@ -1,0 +1,198 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.navyta {
+  --yta: var(--palett-papper);
+  --sprang: calc(-1 * var(--cell-hojd));
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--lager-meny);
+  pointer-events: none;
+  view-transition-name: navyta;
+  font: var(--vikt-brod) var(--typ-brod) / var(--typ-brod-hojd) var(--typsnitt);
+}
+
+.navyta::before,
+.navyta::after,
+.navyta__huvud::before,
+.navyta__huvud::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  -webkit-backdrop-filter: blur(var(--baseline));
+  backdrop-filter: blur(var(--baseline));
+  mask-image: linear-gradient(var(--toning), black, transparent);
+}
+
+.navyta::before {
+  --toning: to bottom;
+
+  inset: 0 0 auto;
+  block-size: calc(var(--kant-start) + var(--gutter));
+}
+
+.navyta::after {
+  --toning: to top;
+
+  inset: auto 0 0;
+  block-size: calc(var(--kant-slut) + var(--gutter));
+}
+
+.navyta__huvud::before,
+.navyta__huvud::after {
+  inline-size: calc(var(--kant-inre) + var(--gutter));
+  inset-block: 0;
+}
+
+.navyta__huvud::before {
+  --toning: to right;
+
+  inset-inline-start: 0;
+}
+
+.navyta__huvud::after {
+  --toning: to left;
+
+  inset-inline-end: 0;
+}
+
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .navyta::before,
+  .navyta::after,
+  .navyta__huvud::before,
+  .navyta__huvud::after {
+    content: none;
+  }
+}
+
+.navyta__huvud {
+  --inre: 0 0 var(--sprang) 0;
+  --forskjutning: 0 var(--cell-hojd);
+  --stangd: 0 0 100% 0;
+
+  position: absolute;
+  inset-block-start: var(--kant-topp);
+  inset-inline: var(--kant-sida);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr) max-content;
+  gap: var(--baseline);
+}
+
+.navyta__remsa {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--baseline);
+  block-size: var(--kant-grepp);
+  clip-path: inset(var(--inre));
+}
+
+.navyta__remsa::before {
+  content: '';
+  margin-inline-end: calc(-1 * var(--baseline));
+}
+
+.navyta__huvud > .navyta__remsa {
+  flex-wrap: wrap-reverse;
+}
+
+.navyta__sist {
+  flex-direction: row-reverse;
+}
+
+.navyta__sist::before {
+  margin-inline: calc(-1 * var(--baseline)) 0;
+}
+
+.navyta__botten {
+  --inre: var(--sprang) 0 0 0;
+  --forskjutning: 0 var(--sprang);
+  --stangd: 100% 0 0 0;
+
+  position: absolute;
+  inset-block-end: var(--kant-botten);
+  inset-inline: var(--kant-sida);
+  justify-content: center;
+}
+
+.navyta__vanster,
+.navyta__hoger {
+  position: absolute;
+  inset-block: calc(var(--kant-start) + var(--cell-hojd)) calc(var(--kant-slut) + var(--cell-hojd));
+  flex-direction: column;
+  justify-content: center;
+  inline-size: var(--kant-grepp);
+  block-size: auto;
+}
+
+:is(.navyta__vanster, .navyta__hoger)::before {
+  margin-inline-end: 0;
+  margin-block-end: calc(-1 * var(--baseline));
+}
+
+.navyta__vanster {
+  --inre: 0 var(--sprang) 0 0;
+  --forskjutning: var(--cell-hojd);
+  --stangd: 0 100% 0 0;
+
+  inset-inline-start: var(--kant-sida);
+  flex-wrap: wrap-reverse;
+}
+
+.navyta__hoger {
+  --inre: 0 0 0 var(--sprang);
+  --forskjutning: var(--sprang);
+  --stangd: 0 0 0 100%;
+
+  inset-inline-end: var(--kant-sida);
+}
+
+.navyta__piller {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  align-items: center;
+  inline-size: max-content;
+  block-size: var(--kant-grepp);
+  padding: var(--baseline) var(--gutter);
+  background: var(--yta);
+  color: var(--palett-svart);
+  white-space: nowrap;
+}
+
+:is(.navyta__vanster, .navyta__hoger) > .navyta__piller {
+  writing-mode: vertical-rl;
+}
+
+.navyta__piller::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--palett-silver);
+  translate: var(--forskjutning);
+  clip-path: inset(var(--stangd));
+  pointer-events: none;
+  transition: clip-path var(--dur-4) steps(4, end);
+}
+
+.navyta__piller:is([data-vaxer], :hover, :focus-visible)::before {
+  clip-path: inset(0);
+}
+
+.navyta__lank {
+  --yta: var(--palett-silver);
+
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.navyta__lank:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.navyta__meny {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}

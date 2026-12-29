@@ -1,0 +1,17 @@
+@keyframes framkalla {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-framkallning] [data-raster="beraknad"]:not([data-framkallad]) {
+  opacity: 0;
+}
+
+[data-framkallning] [data-raster="beraknad"][data-framkallad] {
+  animation: framkalla var(--rorelse-tid) var(--rorelse-gang) both;
+}

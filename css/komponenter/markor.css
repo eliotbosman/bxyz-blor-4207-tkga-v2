@@ -1,0 +1,15 @@
+.markor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: var(--lager-overlagg);
+  pointer-events: none;
+  translate: var(--markor-x) var(--markor-y);
+}
+
+.markor[hidden] {
+  display: none;
+}
+
+.markor > .etikett {
+  translate: -50% -50%;
+}

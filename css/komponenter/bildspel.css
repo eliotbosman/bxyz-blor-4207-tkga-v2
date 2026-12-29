@@ -1,0 +1,53 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.bildspel {
+  display: grid;
+  grid-template-rows: calc(var(--falt-block) / 2) var(--traff);
+  transition: grid-template-rows var(--rorelse-tid) var(--rorelse-gang);
+  padding-block: var(--traff);
+}
+
+.bildspel__scen {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.bildspel__bild {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  background: var(--linje);
+}
+
+.bildspel__bild[data-vald] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.bildspel__reglage {
+  display: flex;
+  justify-content: center;
+  gap: var(--gutter);
+}
+
+.bildspel__reglage > button {
+  min-inline-size: var(--traff);
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+.bildspel__reglage > button[aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: var(--baseline);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bildspel__reglage > [data-atgard="bildspel/nasta"] {
+    display: none;
+  }
+}
+
+.bildspel__reglage:not(:has(> :nth-child(2))) {
+  visibility: hidden;
+}
+

@@ -1,0 +1,52 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.falt {
+  display: grid;
+  grid-template-columns: var(--spar);
+  column-gap: var(--gutter);
+  row-gap: var(--u);
+  align-content: start;
+  padding-inline: var(--margin);
+}
+
+.falt > * {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.falt > .falt {
+  grid-template-columns: subgrid;
+  padding-inline: 0;
+}
+
+.media {
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: var(--media-hojd);
+  object-fit: contain;
+}
+
+.falt[data-hojd="rad"] {
+  min-block-size: var(--traff);
+}
+
+.falt[data-hojd="kvart"] {
+  min-block-size: calc(var(--falt-block) / 4);
+}
+
+.falt[data-hojd="tredjedel"] {
+  min-block-size: calc(var(--falt-block) / 3);
+}
+
+.falt[data-hojd="hel"] {
+  min-block-size: var(--falt-block);
+}
+
+.scen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.scen > * {
+  grid-area: 1 / 1;
+}

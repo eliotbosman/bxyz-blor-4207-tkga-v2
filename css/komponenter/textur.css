@@ -1,0 +1,32 @@
+.textur {
+  position: fixed;
+  inset: 0;
+  z-index: var(--lager-overlagg);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.textur::before,
+.textur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.textur::before {
+  background: url('../../assets/korn.svg') repeat;
+  background-size: var(--korn-grund) auto;
+  opacity: calc(var(--korn-styrka) / 4);
+}
+
+.textur::after {
+  background-image: radial-gradient(circle, var(--palett-svart) calc(var(--stroke) / 2), transparent var(--stroke));
+  background-size: var(--baseline) var(--baseline);
+  opacity: calc(var(--raster-styrka) / 16);
+}
+
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .textur {
+    display: none;
+  }
+}

@@ -1,0 +1,56 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.rutnat__cell:nth-child(n + 49) {
+  display: none;
+}
+
+.artikel {
+  block-size: auto;
+  overflow: visible;
+}
+
+.artikel__sida {
+  grid-row: auto;
+  overflow: visible;
+}
+
+.artikel__sida {
+  grid-column: 1 / -1;
+  padding-inline: var(--kant-indrag);
+}
+
+.artikel__sida:last-child {
+  padding-block-start: 0;
+}
+
+.artikel__skena {
+  position: static;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--baseline);
+  block-size: auto;
+  margin-block-start: var(--kant-start);
+  margin-inline: var(--kant-indrag);
+}
+
+.artikel__sida:first-of-type {
+  padding-block-start: var(--u);
+}
+
+.projektlista__skena {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--baseline);
+  block-size: auto;
+}
+
+.projektlista__skena > .skena__halva {
+  flex-wrap: wrap;
+}
+
+.natverk__rubrik,
+.natverk__flode {
+  grid-column: 1 / -1;
+}
+
+.natverk__rubrik {
+  block-size: var(--typ-bildtext-hojd);
+}

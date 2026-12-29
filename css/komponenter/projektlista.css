@@ -1,0 +1,79 @@
+.projektlista {
+  padding-block: var(--kant-start) var(--kant-slut);
+  color: var(--palett-svart);
+}
+
+.projektlista__falt {
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-inline: var(--kant-indrag);
+}
+
+.projektlista__lista {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projektlista__skena {
+  position: sticky;
+  inset-block-start: var(--skena-slut);
+  z-index: var(--lager-innehall);
+  grid-column: 1 / -1;
+  margin-block-end: var(--baseline);
+}
+
+.projektlista__skena .skena__halva > li {
+  flex: none;
+}
+
+.projektlista__skena .skena__halva > .skena__vaxer {
+  flex: 1 1 0;
+  color: var(--text);
+}
+
+.projektlista__rad {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-block-size: var(--u);
+  border-block-end: var(--cell-ram);
+}
+
+.projektlista__rad[hidden] {
+  display: none;
+}
+
+.projektlista__huvud {
+  color: var(--text);
+}
+
+.projektlista__rad > :first-child {
+  grid-column: 1 / span calc(var(--cols) / 2);
+}
+
+.projektlista__rad > :nth-child(2) {
+  grid-column: span calc(var(--cols) / 4);
+}
+
+.projektlista__rad > :nth-child(3) {
+  grid-column: span max(1, calc(var(--cols) / 8));
+}
+
+.projektlista__ar {
+  grid-column: -2 / -1;
+  justify-self: end;
+}
+
+.projektlista a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.projektlista a:is(:hover, :focus-visible, [aria-current], [data-vald]) {
+  text-decoration: underline;
+}

@@ -1,0 +1,53 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+:root {
+  --falt-inline: 100dvw;
+  --falt-block: 100dvh;
+  --behallare-inline: 100cqi;
+  --a: 0.25rem;
+  --cols: 2;
+  --rows: 24;
+  --uppslag-handspalter: 8;
+  --uppslag-band: 1;
+  --uppslag-luft: 3;
+  --uppslag-falt: 7;
+  --modellspalter: 3;
+  --textspalter: 2;
+  --modellrader: 7;
+  --ratio-bild: 0.75;
+  --ratio-nod: 6;
+  --raster-styrka: 0.5;
+  --raster-grund: 48rem;
+  --raster-rutor: 192;
+  --raster-ton: saturate(1.2) contrast(1.08);
+  --korn-styrka: 0.16;
+  --spridning-hojning: 0.75;
+  --korn-grund: 15rem;
+  --korn-punkter: 60;
+  --tau: 83.333ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-ruta: linear(0 0% 25%, 0.607 25% 50%, 0.878 50% 75%, 0.975 75% 100%, 1 100%);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --cols: 4;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --cols: 8;
+  }
+}
+
+@media (orientation: landscape) and (not (min-width: 64rem)) {
+  :root {
+    --cols: 8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tau: 0ms;
+  }
+}

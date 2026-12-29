@@ -1,0 +1,11 @@
+.etikett {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  block-size: var(--u);
+  margin: 0;
+  padding-inline: var(--gutter);
+  background: var(--palett-papper);
+  color: var(--palett-svart);
+  white-space: nowrap;
+}

@@ -1,0 +1,76 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.samling {
+  block-size: var(--falt-block);
+  overflow-y: auto;
+  padding: var(--margin);
+  scroll-padding-block: var(--margin);
+}
+
+.samling__anvisning {
+  margin-inline: calc(round(down, var(--cols) / 8, 1) * (var(--col) + var(--gutter)));
+  margin-block-end: var(--cell-hojd);
+}
+
+.samling__lista {
+  display: grid;
+  grid-template-columns: repeat(clamp(2, var(--cols) - 2, 6), minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: var(--cell-gap);
+  margin-inline: calc(round(down, var(--cols) / 8, 1) * (var(--col) + var(--gutter)));
+}
+
+.samling__post {
+  min-inline-size: 0;
+  grid-column: span clamp(1, var(--cols) - 6, 2);
+  border: var(--cell-ram);
+}
+
+.samling__post:where(:nth-child(6n + 1), :nth-child(6n + 6)) {
+  grid-column: span clamp(2, var(--cols) - 4, 4);
+}
+
+.samling__post:where(:nth-child(6n + 3), :nth-child(6n + 4)) {
+  grid-column: span clamp(1, var(--cols) - 5, 3);
+}
+
+.samling__yta {
+  display: block;
+  border: 0;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--ratio-bild);
+  background: var(--cell-yta);
+  --poster-color: transparent;
+}
+
+.samling__text {
+  font-family: var(--typsnitt-b);
+  font-size: var(--typ-fot);
+  line-height: calc(var(--typ-fot-hojd) - var(--stroke));
+}
+
+.samling__rad {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gutter);
+  align-items: center;
+  min-block-size: var(--cell-hojd);
+  padding-inline: var(--cell-fyllnad);
+  border-block-start: var(--cell-ram);
+}
+
+.samling__rad > button {
+  min-block-size: var(--traff);
+  border: 0;
+  padding-inline: var(--fyllnad);
+  background: var(--yta);
+}
+
+.samling__post[data-vidgad] {
+  grid-column: 1 / -1;
+}
+
+.samling__post[data-vidgad] .samling__yta {
+  aspect-ratio: auto;
+  block-size: calc(var(--falt-block) - var(--margin) * 2 - var(--traff) * 3);
+}

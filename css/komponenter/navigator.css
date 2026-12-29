@@ -1,0 +1,209 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.navigator {
+  --uppslag-spalter: var(--uppslag-handspalter);
+  --uppslag-marginal: var(--kant-inre);
+  --uppslag-gap: var(--cell-gap);
+  --uppslag-spalt: calc((var(--falt-inline) - 2 * var(--uppslag-marginal) - (var(--uppslag-spalter) - 1) * var(--uppslag-gap)) / var(--uppslag-spalter));
+  --uppslag-spar: repeat(var(--uppslag-spalter), var(--uppslag-spalt));
+  --uppslag-linje: var(--linje);
+
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  block-size: var(--falt-block);
+  padding-block: var(--kant-start) var(--kant-slut);
+  background: var(--yta);
+}
+
+.navigator__linje {
+  position: relative;
+  min-inline-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  color: var(--text);
+}
+
+.navigator__uppslag {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--uppslag-spar);
+  grid-template-rows: var(--u) minmax(calc(3 * var(--u)), 1fr) auto;
+  column-gap: var(--uppslag-gap);
+  min-block-size: 100%;
+  padding-inline: var(--uppslag-marginal);
+  border-block-start: var(--stroke) solid var(--linje);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  --band: var(--band-ett);
+}
+
+.navigator__uppslag:nth-child(3n + 2) {
+  --band: var(--band-tva);
+}
+
+.navigator__uppslag:nth-child(3n + 3) {
+  --band: var(--band-tre);
+}
+
+.navigator__nod {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  justify-self: start;
+  inline-size: var(--uppslag-spalt);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='0' y='16' font-family='monospace' font-size='10' fill='silver'%3E%2B.%3A-%3C/text%3E%3C/svg%3E") left top / var(--u) var(--u) repeat-y;
+}
+
+.navigator__band {
+  display: flex;
+  align-items: center;
+  gap: var(--baseline);
+  grid-column: 2 / -2;
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
+  padding-inline: var(--gutter);
+  background: var(--band);
+  color: var(--palett-svart);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.navigator__text {
+  grid-column: 2 / -2;
+  grid-row: 3;
+  min-inline-size: 0;
+  padding-inline: var(--cell-fyllnad);
+  border-block: var(--stroke) solid var(--linje);
+  background: var(--yta);
+  overflow-wrap: anywhere;
+}
+
+.navigator__text > b {
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.navigator__galleri {
+  display: grid;
+  grid-column: 2 / -2;
+  grid-row: 2;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.navigator__bilder {
+  display: flex;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.navigator__bild {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.navigator__bild[data-raster] > img {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+
+.navigator__bild[data-raster]::after {
+  content: none;
+}
+
+.navigator__bildreglage {
+  display: flex;
+  justify-self: center;
+  gap: var(--baseline);
+  padding-block: var(--baseline);
+}
+
+.navigator__nummer {
+  grid-column: -2;
+  grid-row: 1;
+  align-self: center;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.navigator__reglage {
+  position: fixed;
+  inset-block-end: var(--kant-botten);
+  inset-inline-end: var(--kant-sida);
+  z-index: var(--lager-meny);
+  display: flex;
+  gap: var(--baseline);
+  pointer-events: none;
+}
+
+.navigator__reglage > button,
+.navigator__bildreglage > button {
+  min-inline-size: var(--kant-grepp);
+  block-size: var(--kant-grepp);
+  padding-inline: var(--gutter);
+  border: var(--stroke) solid var(--linje);
+  background: var(--palett-tistel);
+  color: var(--palett-svart);
+  pointer-events: auto;
+}
+
+.navigator__reglage > button:first-child,
+.navigator__bildreglage > button:first-child {
+  background: var(--palett-dimblatt);
+}
+
+.navigator :is(a, button, [tabindex]):focus-visible {
+  outline-offset: calc(-1 * var(--stroke));
+}
+
+.navigator__lupp {
+  max-inline-size: calc(var(--falt-inline) - 2 * var(--margin));
+  max-block-size: var(--media-hojd);
+  padding: var(--gutter);
+  border: var(--stroke) solid var(--linje);
+  box-shadow: 0 0 var(--baseline) var(--linje-glod);
+  background: var(--yta);
+  color: var(--text);
+}
+
+.navigator__lupp::backdrop {
+  background: var(--lupp-skugga);
+}
+
+.navigator__lupp > form {
+  display: flex;
+  justify-content: end;
+  margin-block-end: var(--gutter);
+}
+
+.navigator__lupp button {
+  min-block-size: var(--traff);
+  padding-inline: var(--fyllnad);
+  border: var(--stroke) solid var(--linje);
+  box-shadow: 0 0 var(--baseline) var(--linje-glod);
+  background: var(--yta);
+}
+
+.navigator__lupp [data-raster] > img {
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: calc(var(--media-hojd) - var(--traff) - 3 * var(--gutter) - 2 * var(--stroke));
+}
