@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz
-"""Small copies of the feed images: assets/bilder/tumnagel/, BREDD px wide."""
 import sys
 from pathlib import Path
 
