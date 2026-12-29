@@ -1,0 +1,55 @@
+.spridning {
+  padding-block: var(--u);
+}
+
+.spridning__falt {
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: var(--u) var(--gutter);
+  margin: 0;
+  margin-inline: var(--kant-indrag);
+  padding: 0;
+  list-style: none;
+}
+
+.spridning__falt[data-spridd] {
+  grid-auto-rows: var(--baseline);
+  row-gap: 0;
+}
+
+.spridning__falt[data-spridd] > .spridning__post {
+  grid-column: var(--spalt) / span var(--spann);
+  grid-row: var(--rad) / span var(--hojd);
+}
+
+.spridning__post {
+  min-inline-size: 0;
+}
+
+.spridning__post > figure {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cell-fyllnad);
+  margin: 0;
+}
+
+.spridning__yta[data-raster] {
+  aspect-ratio: calc(var(--ratio) * var(--spridning-hojning));
+}
+
+.spridning figcaption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spridning__yta > img {
+  object-fit: cover;
+}
+
+.spridning__matt {
+  position: absolute;
+  visibility: hidden;
+  block-size: 0;
+}

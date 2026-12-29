@@ -51,6 +51,3 @@
   visibility: hidden;
 }
 
-.bildspel[data-lupp] {
-  grid-template-rows: var(--falt-block) var(--traff);
-}

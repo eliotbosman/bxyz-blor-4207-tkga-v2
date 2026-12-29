@@ -101,10 +101,6 @@
   grid-column: span calc(var(--register-spalter) / 6) / -1;
 }
 
-.projekt__mosaik > [data-slag][data-lupp] {
-  grid-column: 1 / -1;
-}
-
 .arkiv__huvud {
   background: var(--yta);
 }
@@ -140,7 +136,6 @@
   min-block-size: var(--traff);
   padding: var(--cell-fyllnad) var(--gutter);
   border: 0;
-  border-radius: var(--u);
   background: var(--palett-dimblatt);
 }
 
@@ -155,7 +150,6 @@
 .navigator__band {
   inline-size: max-content;
   max-inline-size: 100%;
-  border-radius: var(--u);
 }
 
 .samling__rad > button {

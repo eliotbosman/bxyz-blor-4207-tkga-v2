@@ -1,0 +1,14 @@
+.brodtext {
+  padding-block: var(--kant-start) var(--u);
+  padding-inline: var(--kant-text);
+  color: var(--palett-svart);
+}
+
+.brodtext > * + * {
+  margin-block-start: var(--typ-brod-hojd);
+}
+
+.brodtext__uppgifter {
+  padding: 0;
+  list-style: none;
+}

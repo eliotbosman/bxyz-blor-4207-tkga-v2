@@ -28,14 +28,9 @@
   min-block-size: calc(var(--traff) * 8);
   isolation: isolate;
   border: var(--stroke) solid var(--linje);
-  border-radius: var(--a);
   background: var(--yta);
   box-shadow: 0 0 var(--baseline) var(--linje-glod);
   text-shadow: none;
-}
-
-.atlas__karta .leaflet-tile {
-  border-radius: 0;
 }
 
 .atlas__karta .atlas__marke {

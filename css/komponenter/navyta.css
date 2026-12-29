@@ -73,7 +73,7 @@
   inset-block-start: var(--kant-topp);
   inset-inline: var(--kant-sida);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr) max-content;
   gap: var(--baseline);
 }
 
@@ -155,7 +155,6 @@
   inline-size: max-content;
   block-size: var(--kant-grepp);
   padding: var(--baseline) var(--gutter);
-  border-radius: var(--u);
   background: var(--yta);
   color: var(--palett-svart);
   white-space: nowrap;
@@ -170,7 +169,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: inherit;
   background: var(--palett-silver);
   translate: var(--forskjutning);
   clip-path: inset(var(--stangd));
@@ -191,4 +189,10 @@
 
 .navyta__lank:is(:hover, :focus-visible) {
   text-decoration: underline;
+}
+
+.navyta__meny {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
 }

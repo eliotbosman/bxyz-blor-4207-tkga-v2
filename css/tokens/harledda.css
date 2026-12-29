@@ -23,10 +23,14 @@
   --media-hojd: calc(var(--falt-block) - (2 * var(--margin)));
   --radfalt: var(--media-hojd);
 
-  --typ-fot-hojd: calc(var(--baseline) * 4);
-  --typ-fot: calc(var(--typ-fot-hojd) * 3 / 4);
-  --typ-brod-hojd: calc(var(--baseline) * 6);
-  --typ-brod: calc(var(--typ-brod-hojd) * 2 / 3);
+  --typ-hojd: calc(var(--baseline) * 6);
+  --typ: calc(var(--baseline) * 3.5);
+  --typ-fot-hojd: var(--typ-hojd);
+  --typ-fot: var(--typ);
+  --typ-brod-hojd: var(--typ-hojd);
+  --typ-brod: var(--typ);
+  --typ-bildtext: calc(var(--typ-brod) * 2 / 3);
+  --typ-bildtext-hojd: calc(var(--typ-brod-hojd) * 2 / 3);
 
   --lager-bas: 0;
   --lager-innehall: 1;

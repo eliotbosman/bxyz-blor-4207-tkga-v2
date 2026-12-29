@@ -24,7 +24,6 @@
     inline-size: calc(var(--u) * 8);
     padding-inline: var(--gutter);
     border: 0;
-    border-radius: var(--gutter);
     background: color-mix(in srgb, var(--dev-text) 10%, transparent);
   }
 
@@ -32,7 +31,6 @@
     block-size: var(--typ-brod-hojd);
     padding-inline: var(--gutter);
     border: 0;
-    border-radius: var(--u);
     background: var(--dev-aktiv);
     color: var(--dev-text);
   }

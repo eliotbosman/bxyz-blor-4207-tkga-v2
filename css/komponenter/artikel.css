@@ -1,0 +1,67 @@
+.artikel {
+  block-size: var(--falt-block);
+  inline-size: var(--falt-inline);
+  padding-block: 0;
+  overflow: hidden;
+  color: var(--palett-svart);
+}
+
+main:has(> .artikel) {
+  padding-block: 0;
+}
+
+.artikel__skena {
+  position: fixed;
+  inset-block-start: var(--kant-start);
+  inset-inline: var(--kant-sektion);
+  z-index: var(--lager-meny);
+}
+
+.artikel__sida {
+  grid-row: 1;
+  min-block-size: 0;
+  padding-block: var(--skena-slut) var(--kant-slut);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.artikel__sida:first-of-type {
+  grid-column: 1 / span calc(var(--cols) / 2);
+  padding-inline-start: var(--kant-indrag);
+}
+
+.artikel__sida:last-child {
+  grid-column: span calc(var(--cols) / 2) / -1;
+  padding-inline-end: var(--kant-indrag);
+}
+
+.artikel__sida > * + * {
+  margin-block-start: var(--typ-brod-hojd);
+}
+
+.artikel__sida > h2 {
+  margin-block-start: calc(var(--typ-brod-hojd) * 2);
+}
+
+.artikel__bild {
+  display: grid;
+  gap: var(--baseline);
+}
+
+.artikel__yta > img {
+  inline-size: 100%;
+}
+
+.artikel blockquote {
+  padding-inline-start: var(--u);
+  border-inline-start: var(--cell-ram);
+}
+
+.artikel[data-markor="pa"] .artikel__sida,
+.artikel[data-markor="pa"] .artikel__sida * {
+  cursor: none;
+}
+
+.artikel[data-markor="pa"] .artikel__sida :is(a, button) {
+  cursor: pointer;
+}

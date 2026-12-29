@@ -1,0 +1,69 @@
+.meny {
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--kant-start) var(--kant-sektion);
+  border: 0;
+  background: var(--meny-yta);
+  -webkit-backdrop-filter: blur(var(--baseline));
+  backdrop-filter: blur(var(--baseline));
+  color: var(--palett-svart);
+  font: var(--vikt-brod) var(--typ-brod) / var(--typ-brod-hojd) var(--typsnitt);
+}
+
+.meny::backdrop {
+  background: transparent;
+}
+
+.meny[open] {
+  animation: meny-oppna var(--rorelse-tid) var(--rorelse-gang);
+}
+
+.meny__stang,
+.meny__lank {
+  display: flex;
+  align-items: center;
+  block-size: var(--kant-grepp);
+  padding: var(--baseline) var(--gutter);
+  border: 0;
+  background: var(--palett-papper);
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.meny__stang {
+  position: absolute;
+  inset-block-start: var(--kant-topp);
+  inset-inline-end: var(--kant-sida);
+  cursor: pointer;
+}
+
+.meny__lista {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--baseline);
+  padding: 0;
+  list-style: none;
+}
+
+.meny__lank[aria-current='page'] {
+  text-decoration: underline;
+}
+
+:is(.meny__stang, .meny__lank):is(:hover, :focus-visible) {
+  background: var(--palett-silver);
+}
+
+@keyframes meny-oppna {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}

@@ -1,8 +1,0 @@
-/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
-[data-raster] > img {
-  cursor: zoom-in;
-}
-
-[data-lupp] [data-raster] > img {
-  cursor: zoom-out;
-}

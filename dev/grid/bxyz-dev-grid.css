@@ -1,44 +1,50 @@
 /* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
-.bxyz-dev-grid {
-  --dev-spalt: calc((var(--falt-inline) - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+@layer dev {
+  .bxyz-dev-grid {
+    position: fixed;
+    inset: 0;
+    z-index: var(--lager-dev);
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+  }
 
-  position: fixed;
-  inset: 0;
-  z-index: var(--lager-innehall);
-  display: none;
-  overflow: hidden;
-  pointer-events: none;
-}
+  html[data-dev-grid] .bxyz-dev-grid {
+    display: block;
+  }
 
-html[data-dev-grid] .bxyz-dev-grid {
-  display: block;
-}
+  .bxyz-dev-grid > * {
+    position: absolute;
+    inset: 0;
+  }
 
-.bxyz-dev-grid > * {
-  position: absolute;
-  inset: 0;
-}
+  .bxyz-dev-grid__kolumner {
+    inset-inline: var(--margin);
+    background: repeating-linear-gradient(
+      to right,
+      var(--dev-kolumn) 0 var(--col),
+      transparent var(--col) calc(var(--col) + var(--gutter))
+    );
+  }
 
-.bxyz-dev-grid__kolumner {
-  background: repeating-linear-gradient(
-    to right,
-    var(--dev-kolumn) 0 var(--dev-spalt),
-    transparent var(--dev-spalt) calc(var(--dev-spalt) + var(--gutter))
-  );
-}
+  .bxyz-dev-grid__rader {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--dev-rad) 0 var(--stroke),
+      transparent var(--stroke) var(--u)
+    );
+  }
 
-.bxyz-dev-grid__rader {
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--dev-rad) 0 var(--stroke),
-    transparent var(--stroke) var(--u)
-  );
-}
+  .bxyz-dev-grid__baslinjer {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--dev-baslinje) 0 var(--stroke),
+      transparent var(--stroke) var(--baseline)
+    );
+  }
 
-.bxyz-dev-grid__baslinjer {
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--dev-baslinje) 0 var(--stroke),
-    transparent var(--stroke) var(--baseline)
-  );
+  .bxyz-dev-grid__sektion {
+    inset-inline: var(--kant-sektion);
+    border-inline: var(--stroke) solid var(--matt-spaltgap);
+  }
 }

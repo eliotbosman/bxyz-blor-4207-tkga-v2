@@ -39,7 +39,6 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: var(--ratio-bild);
-  border-radius: 0;
   background: var(--cell-yta);
   --poster-color: transparent;
 }

@@ -4,7 +4,7 @@
   isolation: isolate;
 }
 
-[data-raster]:has(> img)::after {
+[data-raster]:has(> img, > model-viewer)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -21,4 +21,50 @@
   block-size: 100%;
   object-fit: contain;
   filter: var(--raster-ton);
+}
+
+[data-raster="beraknad"] {
+  --raster-ruta: calc(100% * var(--raster-rutor) / var(--raster-celler));
+  --korn-ruta: calc(100% * var(--korn-punkter) / var(--raster-celler));
+  --raster-oskarpa: calc(var(--behallare-inline) / var(--raster-celler) / 4);
+
+  container-type: inline-size;
+  overflow: clip;
+}
+
+[data-raster="beraknad"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--lager-innehall);
+  background-image: url("../../assets/korn.svg");
+  background-size: var(--korn-ruta) auto;
+  mix-blend-mode: soft-light;
+  opacity: var(--korn-styrka);
+  pointer-events: none;
+}
+
+[data-raster="beraknad"]::after {
+  z-index: var(--lager-innehall);
+  background-size: var(--raster-ruta) auto;
+}
+
+[data-raster="beraknad"] > :is(img, model-viewer) {
+  filter: var(--raster-ton) blur(var(--raster-oskarpa));
+}
+
+[data-raster="beraknad"] {
+  --spaltbredd: calc(var(--bildhojd) * var(--ratio));
+}
+
+@supports (inline-size: round(down, 100%, 1%)) {
+  [data-raster="beraknad"] {
+    --spaltbredd: max(
+      calc(var(--col) - var(--bild-forskjutning, 0rem)),
+      calc(
+        round(down, calc(var(--bildhojd) * var(--ratio) + var(--gutter) + var(--bild-forskjutning, 0rem)), calc(var(--col) + var(--gutter)))
+        - var(--gutter) - var(--bild-forskjutning, 0rem)
+      )
+    );
+  }
 }

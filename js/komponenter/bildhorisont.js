@@ -1,10 +1,12 @@
 function starta(horisont) {
   const remsa = horisont.querySelector('.bildhorisont__remsa');
   const blad = [...remsa.children];
-  const reglage = horisont.querySelector(':scope > .bladderreglage');
+  const reglage = horisont.querySelector('.bladderreglage');
+  const texter = [...horisont.querySelectorAll('.bildhorisont__text')];
   const forra = reglage?.querySelector('[data-steg="-1"]');
   const nasta = reglage?.querySelector('[data-steg="1"]');
   const raknare = reglage?.querySelector('[role="status"]');
+  const index = reglage?.querySelector('.bladderreglage__index');
   if (blad.length < 2) return;
 
   let valt = -1;
@@ -14,7 +16,10 @@ function starta(horisont) {
     const nr = lasBlad();
     if (valt === nr) return;
     blad.forEach((el, i) => el.setAttribute('aria-hidden', String(i !== nr)));
-    if (raknare) raknare.textContent = `bild ${nr + 1} av ${blad.length}`;
+    if (raknare) raknare.textContent = `image ${nr + 1} of ${blad.length}`;
+    if (index) index.textContent = `${nr + 1} of ${blad.length}`;
+    const bildtexter = [...blad[nr].querySelectorAll('figcaption')];
+    texter.forEach((text, i) => { text.textContent = bildtexter[i]?.textContent.trim() ?? ''; });
     forra?.setAttribute('aria-disabled', String(nr === 0));
     nasta?.setAttribute('aria-disabled', String(nr === blad.length - 1));
     valt = nr;

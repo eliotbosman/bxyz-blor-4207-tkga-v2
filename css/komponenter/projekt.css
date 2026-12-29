@@ -35,10 +35,6 @@
   grid-column: 1 / -1;
 }
 
-.projekt__mosaik > [data-slag][data-lupp] {
-  grid-column: 1 / -1;
-}
-
 .projekt__bild {
   aspect-ratio: var(--ratio-bild);
   background: var(--linje);
@@ -97,6 +93,3 @@
   grid-column: -3 / -1;
 }
 
-.projekt__uppslag .projekt__mosaik > figure[data-slag][data-lupp] {
-  grid-column: 1 / -1;
-}

@@ -1,9 +1,11 @@
 .bildhorisont {
-  --reglagehojd: 0rem;
-}
+  --reglage-bredd: calc(var(--u) * 4 + var(--baseline) * 2);
+  --textrad: var(--u);
+  --bildhojd: calc(var(--kant-hojd) - var(--textrad) - var(--baseline));
 
-.bildhorisont:has(> .bladderreglage:not([hidden])) {
-  --reglagehojd: calc(var(--u) + var(--gutter));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--baseline);
 }
 
 .bildhorisont__remsa {
@@ -11,31 +13,48 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-inline: contain;
+  scrollbar-width: none;
 }
 
 .bildhorisont__blad {
-  --indrag: clamp(0, calc(var(--cols) - 4), 1);
-  --bildkant: max(var(--kant-inre), calc((var(--col) + var(--margin) + var(--gutter)) * var(--indrag)));
-
+  display: grid;
+  grid-template-columns: var(--spar);
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
   flex: 0 0 100%;
   min-inline-size: 0;
-  block-size: max(0rem, calc(var(--falt-block) - var(--kant-start) - var(--kant-slut) - var(--reglagehojd)));
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  padding-inline: var(--bildkant);
+  align-items: end;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
-.bildhorisont__blad > img {
-  display: block;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  inline-size: auto;
-  block-size: auto;
-  object-fit: contain;
-  border-radius: var(--gutter);
+.bildhorisont__bild {
+  position: relative;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.bildhorisont__bild:first-child {
+  grid-column: 1 / span calc(var(--cols) / 2);
+  margin-inline-start: var(--kant-indrag);
+}
+
+.bildhorisont__bild:last-child {
+  grid-column: span calc(var(--cols) / 2) / -1;
+  margin-inline-end: var(--kant-indrag);
+}
+
+.bildhorisont__bild > .bildhorisont__yta {
+  inline-size: min(100%, var(--spaltbredd));
+}
+
+.bildhorisont__bild:first-child > .bildhorisont__yta {
+  --bild-forskjutning: var(--kant-indrag);
+}
+
+.bildhorisont__skena {
+  block-size: var(--textrad);
+  padding-inline: var(--kant-sektion);
 }
 
 @media (prefers-reduced-motion: no-preference) {

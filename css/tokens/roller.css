@@ -1,16 +1,8 @@
 /* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
 @font-face {
-  font-family: "ABC Areal";
-  src: url("../../assets/typsnitt/ABCAreal-Regular.ttf") format("truetype");
+  font-family: "AUTHENTIC Sans 60";
+  src: url("../../assets/typsnitt/authentic-sans-60.woff") format("woff");
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "ABC Schengen B Mono";
-  src: url("../../assets/typsnitt/ABCSchengenBMonoTrial-Light.otf") format("opentype");
-  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
@@ -19,6 +11,9 @@
   --palett-svart: #111111;
   --palett-papper: #f5f5f5;
   --palett-silver: #c0c0c0;
+  --palett-silver-ljus: color-mix(in srgb, var(--palett-silver) 40%, var(--palett-papper));
+  --palett-silver-mellan: color-mix(in srgb, var(--palett-silver) 60%, var(--palett-papper));
+  --palett-silver-djup: color-mix(in srgb, var(--palett-silver) 80%, var(--palett-papper));
   --palett-morksilver: #666666;
   --palett-dimblatt: color-mix(in srgb, powderblue 66%, var(--palett-papper));
   --palett-pistage: color-mix(in srgb, darkseagreen 56%, var(--palett-papper));
@@ -35,15 +30,12 @@
   --palett-matt-typ: #e5231b;
   --palett-matt-traff: #b58900;
 
-  --typsnitt: "ABC Areal", Arial, sans-serif;
+  --typsnitt: "AUTHENTIC Sans 60", Arial, sans-serif;
   --typsnitt-rubrik: var(--typsnitt);
   --typsnitt-b: var(--typsnitt);
-  --typsnitt-meta: "ABC Schengen B Mono", monospace;
+  --typsnitt-meta: var(--typsnitt);
   --vikt-meta: 300;
   --vikt-brod: 400;
-  --typ-brod: calc(var(--baseline) * 3.5);
-  --typ-fot: var(--typ-brod);
-  --typ-fot-hojd: var(--typ-brod-hojd);
   --vikt-rubrik: var(--vikt-brod);
 
   --linje: var(--palett-silver);
@@ -52,8 +44,13 @@
   --kant-topp: max(var(--margin), env(safe-area-inset-top));
   --kant-botten: max(var(--margin), env(safe-area-inset-bottom));
   --kant-inre: calc(var(--kant-sida) + var(--kant-grepp) + var(--baseline));
+  --kant-sektion: max(var(--kant-inre), calc(var(--margin) + var(--col) / 4));
+  --kant-text: max(var(--kant-inre), calc(var(--margin) + var(--col) / 2));
+  --kant-indrag: calc(var(--kant-sektion) - var(--margin));
   --kant-start: calc(var(--kant-topp) + var(--kant-grepp) + var(--baseline));
   --kant-slut: calc(var(--kant-botten) + var(--kant-grepp) + var(--baseline));
+  --skena-slut: calc(var(--kant-start) + var(--u) + var(--baseline));
+  --kant-hojd: max(0rem, calc(var(--falt-block) - var(--kant-start) - var(--kant-slut)));
 
   --register-spalter: var(--uppslag-handspalter);
   --register-spalt: calc((var(--falt-inline) - (var(--register-spalter) - 1) * var(--gutter)) / var(--register-spalter));
@@ -71,6 +68,7 @@
   --linje-glod: color-mix(in srgb, var(--linje) calc(var(--glod-styrka) * 100%), transparent);
   --korn-tryck: calc(var(--korn-styrka) * 2);
   --korn-gang: screen;
+  --meny-yta: color-mix(in srgb, var(--yta) 82%, transparent);
   --lupp-skugga: color-mix(in srgb, var(--palett-svart) 78%, transparent);
 
   --dev-kolumn: color-mix(in srgb, var(--palett-rosa) 14%, transparent);
@@ -90,6 +88,7 @@
   --band-tva-text: var(--palett-svart);
   --band-tre: var(--palett-vete);
   --band-tre-text: var(--palett-svart);
+  --band-fyra: var(--palett-tistel);
   color-scheme: light;
 }
 

@@ -1,5 +1,6 @@
 // BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz
 import { skapa } from '../karna/dom.js';
+import { skapaMeny } from './meny.js';
 
 const remsor = {
   forst: ['lorem', 'ipsum dolor', 'sit amet', 'consectetur', 'sed do eiusmod', 'tempor', 'ut labore', 'magna aliqua', 'enim ad minim', 'veniam'],
@@ -38,8 +39,9 @@ function starta(el) {
     href: './',
     textContent: 'blise orr',
   });
-  const huvud = skapa('div', { className: 'navyta__huvud' }, [skapaRemsa('forst'), hem, skapaRemsa('sist')]);
-  el.replaceChildren(huvud, skapaRemsa('botten'), skapaRemsa('vanster'), skapaRemsa('hoger'));
+  const meny = skapaMeny();
+  const huvud = skapa('div', { className: 'navyta__huvud' }, [skapaRemsa('forst'), hem, skapaRemsa('sist'), meny.knapp]);
+  el.replaceChildren(huvud, skapaRemsa('botten'), skapaRemsa('vanster'), skapaRemsa('hoger'), meny.dialog);
   const kanter = el.querySelectorAll('.navyta__remsa');
   const lyssning = new AbortController();
   let valt = null;
@@ -59,6 +61,7 @@ function starta(el) {
 
   return () => {
     lyssning.abort();
+    meny.dialog.close();
     el.replaceChildren();
   };
 }

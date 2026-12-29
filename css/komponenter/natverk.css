@@ -1,0 +1,81 @@
+.natverk {
+  min-block-size: var(--falt-block);
+  padding-block: var(--kant-start) var(--kant-slut);
+  align-content: stretch;
+  color: var(--palett-svart);
+}
+
+.natverk__falt {
+  display: grid;
+  align-content: space-between;
+  row-gap: var(--gutter);
+  margin-inline: var(--kant-indrag);
+}
+
+.natverk__fasett {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--cols) * 4), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.natverk__rubrik {
+  display: flex;
+  grid-column: span 4;
+  align-items: center;
+  block-size: var(--u);
+}
+
+.natverk__flode {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 5 / -1;
+  gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.natverk__post {
+  flex: 1 1 calc((100% + var(--gutter)) * var(--spann, 4) / var(--delar, 4) - var(--gutter) - var(--stroke));
+  min-inline-size: 0;
+  transition: flex-basis var(--rorelse-tid) var(--rorelse-gang);
+}
+
+.natverk:not([data-framkallad]) .natverk__post {
+  opacity: 0;
+}
+
+.natverk[data-framkallad] .natverk__post {
+  animation: framkalla var(--rorelse-tid) var(--rorelse-gang) calc(var(--rad, 0) * var(--dur-1)) both;
+}
+
+.natverk__post > .etikett {
+  gap: var(--gutter);
+  background: var(--farg);
+  text-decoration: none;
+  transition:
+    background-color var(--rorelse-tid) var(--rorelse-gang),
+    color var(--rorelse-tid) var(--rorelse-gang);
+}
+
+.natverk__post > .etikett > * {
+  flex: none;
+}
+
+.natverk__antal {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.natverk__antal:empty {
+  display: none;
+}
+
+.natverk__post[data-slackt] > .etikett {
+  background: var(--palett-papper);
+  color: var(--text);
+}
+
+.natverk__post > .etikett:is(:hover, :focus-visible, [data-vald]) > :first-child {
+  text-decoration: underline;
+}
