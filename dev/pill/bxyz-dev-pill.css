@@ -1,0 +1,46 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.bxyz-dev-pill {
+  position: fixed;
+  inset-block-end: calc(var(--margin) + env(safe-area-inset-bottom));
+  inset-inline: 0;
+  z-index: calc(var(--lager-dev) + 1);
+  display: flex;
+  inline-size: max-content;
+  block-size: var(--u);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--u);
+  background: var(--dev-yta);
+  color: var(--dev-text);
+  font-family: var(--typsnitt);
+  font-size: var(--typ-fot);
+  line-height: var(--typ-fot-hojd);
+}
+
+body[data-node="S1"] .bxyz-dev-pill {
+  inset-block-end: calc(var(--kant-botten) + var(--traff));
+}
+
+.bxyz-dev-pill button {
+  padding-inline: var(--gutter);
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.bxyz-dev-pill button + button {
+  box-shadow: inset var(--stroke) 0 0 color-mix(in srgb, var(--dev-text) 30%, transparent);
+}
+
+.bxyz-dev-pill button[aria-pressed="true"] {
+  background: var(--dev-aktiv);
+}
+
+html[data-i-ram] .bxyz-dev-pill {
+  display: none;
+}
+
+[data-dev-lyft] {
+  outline: var(--fokus) dashed var(--dev-lyft);
+  outline-offset: calc(var(--stroke) * -1);
+}

@@ -1,0 +1,20 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.falt > [data-spann="1"] {
+  grid-column: span 1;
+}
+
+.falt > [data-spann="2"] {
+  grid-column: span 2;
+}
+
+.falt > [data-spann="3"] {
+  grid-column: span 3;
+}
+
+.falt > [data-spann="4"] {
+  grid-column: span 4;
+}
+
+.rutnat__cell:nth-child(n + 97) {
+  display: none;
+}

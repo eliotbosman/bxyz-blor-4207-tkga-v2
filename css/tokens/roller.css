@@ -1,0 +1,109 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+@font-face {
+  font-family: "ABC Areal";
+  src: url("../../assets/typsnitt/ABCAreal-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Schengen B Mono";
+  src: url("../../assets/typsnitt/ABCSchengenBMonoTrial-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --palett-svart: #111111;
+  --palett-papper: #f5f5f5;
+  --palett-silver: #c0c0c0;
+  --palett-morksilver: #666666;
+  --palett-dimblatt: color-mix(in srgb, powderblue 66%, var(--palett-papper));
+  --palett-pistage: color-mix(in srgb, darkseagreen 56%, var(--palett-papper));
+  --palett-vete: color-mix(in srgb, wheat 76%, var(--palett-papper));
+  --palett-tistel: color-mix(in srgb, thistle 66%, var(--palett-papper));
+  --palett-signal: #2b44a9;
+  --palett-rosa: #e4007c;
+  --palett-matt-marginal: #e4007c;
+  --palett-matt-spalt: #7b2ff7;
+  --palett-matt-spaltgap: #00a3d9;
+  --palett-matt-radgap: #ff6a00;
+  --palett-matt-fyllnad: #00a650;
+  --palett-matt-baslinje: #2b6cff;
+  --palett-matt-typ: #e5231b;
+  --palett-matt-traff: #b58900;
+
+  --typsnitt: "ABC Areal", Arial, sans-serif;
+  --typsnitt-rubrik: var(--typsnitt);
+  --typsnitt-b: var(--typsnitt);
+  --typsnitt-meta: "ABC Schengen B Mono", monospace;
+  --vikt-meta: 300;
+  --vikt-brod: 400;
+  --typ-brod: calc(var(--baseline) * 3.5);
+  --typ-fot: var(--typ-brod);
+  --typ-fot-hojd: var(--typ-brod-hojd);
+  --vikt-rubrik: var(--vikt-brod);
+
+  --linje: var(--palett-silver);
+  --kant-grepp: var(--u);
+  --kant-sida: max(var(--margin), env(safe-area-inset-left), env(safe-area-inset-right));
+  --kant-topp: max(var(--margin), env(safe-area-inset-top));
+  --kant-botten: max(var(--margin), env(safe-area-inset-bottom));
+  --kant-inre: calc(var(--kant-sida) + var(--kant-grepp) + var(--baseline));
+  --kant-start: calc(var(--kant-topp) + var(--kant-grepp) + var(--baseline));
+  --kant-slut: calc(var(--kant-botten) + var(--kant-grepp) + var(--baseline));
+
+  --register-spalter: var(--uppslag-handspalter);
+  --register-spalt: calc((var(--falt-inline) - (var(--register-spalter) - 1) * var(--gutter)) / var(--register-spalter));
+  --register-sidospar: calc(var(--register-spalter) / 4);
+  --register-sidofalt: calc(var(--register-sidospar) * (var(--register-spalt) + var(--gutter)) - var(--gutter));
+  --register-spar: repeat(var(--register-spalter), minmax(0, 1fr));
+  --cell-ram: var(--stroke) solid var(--linje);
+  --cell-yta: color-mix(in srgb, var(--palett-silver) 50%, var(--yta));
+  --cell-hojd: var(--u);
+  --cell-gap: var(--gutter);
+  --cell-fyllnad: var(--baseline);
+  --dampad: color-mix(in srgb, var(--text) 82%, var(--yta));
+  --glod-styrka: 0.55;
+  --glod: color-mix(in srgb, var(--text) calc(var(--glod-styrka) * 100%), transparent);
+  --linje-glod: color-mix(in srgb, var(--linje) calc(var(--glod-styrka) * 100%), transparent);
+  --korn-tryck: calc(var(--korn-styrka) * 2);
+  --korn-gang: screen;
+  --lupp-skugga: color-mix(in srgb, var(--palett-svart) 78%, transparent);
+
+  --dev-kolumn: color-mix(in srgb, var(--palett-rosa) 14%, transparent);
+  --dev-rad: color-mix(in srgb, var(--palett-signal) 45%, transparent);
+  --dev-baslinje: color-mix(in srgb, var(--palett-signal) 14%, transparent);
+  --dev-yta: var(--palett-svart);
+  --dev-text: var(--palett-papper);
+  --dev-aktiv: var(--palett-signal);
+  --dev-lyft: var(--palett-rosa);
+
+  --yta: var(--palett-papper);
+  --text: var(--palett-morksilver);
+  --accent: var(--palett-svart);
+  --band-ett: var(--palett-pistage);
+  --band-ett-text: var(--palett-svart);
+  --band-tva: var(--palett-dimblatt);
+  --band-tva-text: var(--palett-svart);
+  --band-tre: var(--palett-vete);
+  --band-tre-text: var(--palett-svart);
+  color-scheme: light;
+}
+
+:root {
+  --matt-marginal: var(--palett-matt-marginal);
+  --matt-spalt: var(--palett-matt-spalt);
+  --matt-spaltgap: var(--palett-matt-spaltgap);
+  --matt-radgap: var(--palett-matt-radgap);
+  --matt-fyllnad: var(--palett-matt-fyllnad);
+  --matt-baslinje: var(--palett-matt-baslinje);
+  --matt-typ: var(--palett-matt-typ);
+  --matt-traff: var(--palett-matt-traff);
+  --ton-marginal: color-mix(in srgb, var(--matt-marginal) 24%, var(--yta));
+  --ton-spaltgap: color-mix(in srgb, var(--matt-spaltgap) 24%, var(--yta));
+  --ton-radgap: color-mix(in srgb, var(--matt-radgap) 24%, var(--yta));
+  --ton-fyllnad: color-mix(in srgb, var(--matt-fyllnad) 24%, var(--yta));
+}

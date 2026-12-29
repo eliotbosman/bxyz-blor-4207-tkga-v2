@@ -1,0 +1,30 @@
+.bladderreglage:not([hidden]) {
+  display: flex;
+  inline-size: max-content;
+  margin-inline: auto;
+  margin-block-start: var(--gutter);
+  border-radius: var(--u);
+  background: var(--palett-papper);
+  color: var(--palett-svart);
+}
+
+.bladderreglage > button {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--u) + var(--gutter));
+  block-size: var(--u);
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.bladderreglage > button:not([aria-disabled='true']):hover {
+  background: var(--palett-silver);
+  cursor: pointer;
+}
+
+.bladderreglage > button[aria-disabled='true'] {
+  color: var(--palett-morksilver);
+}

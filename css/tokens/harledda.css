@@ -1,0 +1,42 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+:root {
+  --u: calc(var(--a) * 8);
+  --gutter: calc(var(--u) / 4);
+  --margin: var(--gutter);
+  --nod: calc(var(--falt-block) / var(--rows) / var(--ratio-nod));
+  --radgap: var(--gutter);
+  --fyllnad: var(--a);
+  --baseline: calc(var(--u) / 8);
+  --stroke: calc(var(--u) / 32);
+  --marke: calc(var(--a) * 2);
+  --traff: calc(var(--a) * 6);
+  --fokus: calc(var(--stroke) * 2);
+  --col: calc(
+    (
+        var(--falt-inline)
+        - (2 * var(--margin))
+        - ((var(--cols) - 1) * var(--gutter))
+      )
+    / var(--cols)
+  );
+  --spar: repeat(var(--cols), minmax(0, 1fr));
+  --media-hojd: calc(var(--falt-block) - (2 * var(--margin)));
+  --radfalt: var(--media-hojd);
+
+  --typ-fot-hojd: calc(var(--baseline) * 4);
+  --typ-fot: calc(var(--typ-fot-hojd) * 3 / 4);
+  --typ-brod-hojd: calc(var(--baseline) * 6);
+  --typ-brod: calc(var(--typ-brod-hojd) * 2 / 3);
+
+  --lager-bas: 0;
+  --lager-innehall: 1;
+  --lager-meny: 2;
+  --lager-overlagg: 3;
+  --lager-dev: 9;
+}
+
+@supports (block-size: round(down, 100%, 1%)) {
+  :root {
+    --radfalt: round(down, max(0rem, var(--media-hojd)), var(--u));
+  }
+}

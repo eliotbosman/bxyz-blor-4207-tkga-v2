@@ -1,0 +1,69 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+@layer dev {
+  .skarmar {
+    display: grid;
+    grid-template-rows: var(--u) minmax(0, 1fr);
+    row-gap: var(--gutter);
+    block-size: var(--falt-block);
+    padding: var(--gutter) var(--margin);
+    overflow: hidden;
+    background: var(--dev-yta);
+    color: var(--dev-text);
+    font-size: var(--typ-fot);
+    line-height: var(--typ-fot-hojd);
+    color-scheme: dark;
+  }
+
+  .skarmar__reglage {
+    display: flex;
+    align-items: center;
+    gap: var(--margin);
+  }
+
+  .skarmar__reglage input[name="sida"] {
+    inline-size: calc(var(--u) * 8);
+    padding-inline: var(--gutter);
+    border: 0;
+    border-radius: var(--gutter);
+    background: color-mix(in srgb, var(--dev-text) 10%, transparent);
+  }
+
+  .skarmar__reglage button {
+    block-size: var(--typ-brod-hojd);
+    padding-inline: var(--gutter);
+    border: 0;
+    border-radius: var(--u);
+    background: var(--dev-aktiv);
+    color: var(--dev-text);
+  }
+
+  .skarmar__rad {
+    display: flex;
+    gap: var(--margin);
+    min-block-size: 0;
+  }
+
+  .skarm {
+    display: grid;
+    grid-template-rows: var(--typ-fot-hojd) minmax(0, 1fr);
+    row-gap: var(--baseline);
+    flex: var(--andel, 1) 1 0%;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .skarm__yta {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skarm iframe {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    border: 0;
+    background: var(--yta);
+    transform-origin: 0 0;
+    scale: var(--skala, 1);
+  }
+}

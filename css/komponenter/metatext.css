@@ -1,0 +1,19 @@
+.metatext {
+  --indrag: clamp(0, calc(var(--cols) - 4), 1);
+
+  padding-inline: calc(var(--margin) * var(--indrag) + var(--kant-inre) * (1 - var(--indrag)));
+  font: var(--vikt-meta) var(--typ-fot) / calc(var(--typ-fot-hojd)*0.75) var(--typsnitt-meta);
+  font-size: var calc(0.1 * (--u));
+}
+
+.metatext__falt {
+  display: grid;
+  grid-column: calc(1 + var(--indrag)) / calc(-1 - var(--indrag));
+  grid-template-columns: subgrid;
+  row-gap: var(--u);
+}
+
+.metatext__falt > p {
+  margin-block-start: 0;
+  overflow-wrap: anywhere;
+}

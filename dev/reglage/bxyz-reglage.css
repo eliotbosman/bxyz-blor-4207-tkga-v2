@@ -1,0 +1,95 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.bxyz-reglage,
+.bxyz-karta {
+  position: fixed;
+  inset-block-start: var(--margin);
+  z-index: var(--lager-dev);
+  display: none;
+  max-block-size: calc(var(--falt-block) - (var(--u) * 2) - (var(--margin) * 3));
+  overflow: auto;
+  padding: var(--gutter);
+  border-radius: var(--gutter);
+  background: var(--dev-yta);
+  color: var(--dev-text);
+  font-family: var(--typsnitt);
+  font-size: var(--typ-fot);
+  line-height: var(--typ-fot-hojd);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+
+.bxyz-reglage {
+  inset-inline-end: var(--margin);
+  inline-size: min(calc(var(--u) * 11), calc(var(--falt-inline) - (var(--margin) * 2)));
+}
+
+html[data-dev-reglage] .bxyz-reglage {
+  display: block;
+}
+
+.bxyz-reglage h2,
+.bxyz-reglage h3 {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.bxyz-reglage__rad {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 3) minmax(0, 1fr) calc(var(--u) * 2);
+  column-gap: var(--gutter);
+  align-items: center;
+  min-block-size: var(--u);
+}
+
+.bxyz-reglage select {
+  block-size: var(--typ-brod-hojd);
+  border: 0;
+  border-radius: var(--gutter);
+  background: color-mix(in srgb, var(--dev-text) 10%, transparent);
+  color: inherit;
+}
+
+.bxyz-reglage__rad output {
+  text-align: end;
+}
+
+.bxyz-reglage__knappar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+  padding-block: var(--gutter);
+}
+
+.bxyz-reglage__knappar button {
+  block-size: var(--u);
+  padding-inline: var(--gutter);
+  border: 0;
+  border-radius: var(--u);
+  background: var(--dev-aktiv);
+  color: var(--dev-text);
+}
+
+.bxyz-reglage pre {
+  margin: 0;
+  padding: var(--gutter);
+  overflow: auto;
+  border-radius: var(--gutter);
+  background: color-mix(in srgb, var(--dev-text) 10%, transparent);
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+}
+
+.bxyz-reglage dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--gutter);
+}
+
+.bxyz-reglage dd {
+  text-align: end;
+}
+
+.bxyz-reglage__not {
+  color: color-mix(in srgb, var(--dev-text) 60%, transparent);
+}

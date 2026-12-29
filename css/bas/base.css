@@ -1,0 +1,92 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+
+html {
+  background: white;
+  color: var(--text);
+  font-family: var(--typsnitt);
+  font-weight: var(--vikt-brod);
+  font-synthesis: none;
+  text-transform: lowercase;
+
+  transition: background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+
+
+body {
+  min-block-size: var(--falt-block);
+  font-size: var(--typ-brod);
+  line-height: var(--typ-brod-hojd);
+}
+
+:where(main) {
+  padding-block: calc(var(--u) * 2);
+}
+
+:where(main > section, main > article) {
+  padding-block: var(--u);
+}
+
+img,
+[data-raster],
+[data-raster]::after {
+  border-radius: var(--baseline);
+}
+
+:where(h1, h2, h3, h4, h5, h6, small, b, strong) {
+  font: inherit;
+}
+
+:where(button, select, option) {
+  text-transform: inherit;
+}
+
+
+p + p {
+  margin-block-start: var(--typ-brod-hojd);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: var(--stroke);
+  text-underline-offset: var(--baseline);
+}
+
+:focus-visible {
+  outline: var(--fokus) solid var(--accent);
+  outline-offset: var(--stroke);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--yta);
+}
+
+html[data-axel="y"] {
+  overflow-x: clip;
+}
+
+html[data-axel="x"] {
+  overflow-y: clip;
+}
+
+html[data-a11y-krom="av"] {
+  scrollbar-width: none;
+}
+
+html[data-a11y-krom="av"]::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-a11y-krom="av"] ::selection {
+  background: transparent;
+  color: inherit;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+

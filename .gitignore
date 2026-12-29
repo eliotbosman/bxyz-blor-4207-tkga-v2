@@ -1,0 +1,8 @@
+.DS_Store
+ut/
+node_modules/
+assets/original/
+assets/typsnitt/*
+!assets/typsnitt/.gitkeep
+assets/bilder/*
+!assets/bilder/.gitkeep

@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type": "Feature", "id": "brienenoord", "properties": {"name": "Buitenplaats Brienenoord"}, "geometry": {"type": "Point", "coordinates": [4.53526, 51.89971]}},
+    {"type": "Feature", "id": "amstelpark", "properties": {"name": "Zone2Source"}, "geometry": {"type": "Point", "coordinates": [4.89289, 52.32866]}},
+    {"type": "Feature", "id": "cove", "properties": {"name": "Cove Park"}, "geometry": {"type": "Point", "coordinates": [-4.85485, 56.03495]}},
+    {"type": "Feature", "id": "zwijger", "properties": {"name": "Pakhuis de Zwijger"}, "geometry": {"type": "Point", "coordinates": [4.92187, 52.37688]}},
+    {"type": "Feature", "id": "hembrug", "properties": {"name": "Het HEM · Hembrugterrein"}, "geometry": {"type": "Point", "coordinates": [4.83445, 52.42043]}}
+  ]
+}

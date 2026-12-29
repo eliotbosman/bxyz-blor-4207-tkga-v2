@@ -1,0 +1,144 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.arkiv,
+.samling,
+.projekt {
+  padding-inline: 0;
+}
+
+.arkiv {
+  grid-template-columns: var(--register-spar);
+}
+
+.arkiv__yta {
+  padding-block: calc(var(--margin) + var(--u)) calc(var(--margin) + var(--traff) * 3 + var(--u));
+}
+
+.arkiv__yta {
+  grid-column: 1 / -1;
+}
+
+.arkiv__rad {
+  grid-template-columns: minmax(0, var(--register-sidofalt)) minmax(0, 1fr) minmax(0, var(--register-sidofalt));
+}
+
+.arkiv__rad > :nth-child(2) {
+  grid-column: 2;
+}
+
+.stomme {
+  display: none;
+}
+
+.samling {
+  padding-block: calc(var(--margin) + var(--u)) calc(var(--margin) + var(--traff) * 3);
+}
+
+.samling__anvisning,
+.samling__lista {
+  margin-inline: 0;
+}
+
+.samling__lista {
+  grid-template-columns: var(--register-spar);
+}
+
+.samling__post {
+  grid-column: span calc(var(--register-spalter) / 2);
+}
+
+.samling__post:where(:nth-child(6n + 1), :nth-child(6n + 6)),
+.samling__post[data-vidgad] {
+  grid-column: 1 / -1;
+}
+
+.samling__post[data-vidgad] .samling__yta {
+  block-size: calc(var(--falt-block) - var(--traff) * 8);
+}
+
+.projekt {
+  padding-block: var(--u) calc(var(--traff) * 3 + var(--u));
+}
+
+.projekt__mosaik {
+  grid-template-columns: var(--register-spar);
+}
+
+.projekt__mosaik > [data-slag] {
+  grid-column: span calc(var(--register-spalter) / 2);
+}
+
+.projekt__uppslag .projekt__mosaik > figure[data-slag] {
+  grid-column: 1 / span calc(var(--register-spalter) / 2);
+}
+
+.projekt__uppslag .projekt__mosaik > figure[data-slag]:nth-of-type(even) {
+  grid-column: span calc(var(--register-spalter) / 2) / -1;
+}
+
+.projekt__mosaik > [data-slag="text"],
+.projekt__mosaik > [data-slag][data-lupp],
+.projekt__uppslag .projekt__mosaik > figure[data-slag][data-lupp] {
+  grid-column: 1 / -1;
+}
+
+.arkiv__huvud {
+  background: var(--yta);
+}
+
+.projekt__flode summary {
+  border: 0;
+  background: transparent;
+}
+
+.projekt__flode > details > div {
+  display: grid;
+  grid-template-columns: var(--register-spar);
+  column-gap: var(--gutter);
+}
+
+.projekt__flode > details > div > * {
+  grid-column: 1 / -1;
+}
+
+.projekt__flode > details > div > p {
+  grid-column: span calc(var(--register-spalter) / 2);
+  padding-inline: var(--cell-fyllnad);
+}
+
+.arkiv__huvud > span,
+.samling__rad > button,
+.projekt__mosaik .projekt__etikett,
+.projekt__flode summary > .projekt__etikett,
+.navyta:not(:has(> .navyta__huvud)) .navyta__lank {
+  display: inline-block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  min-block-size: var(--traff);
+  padding: var(--cell-fyllnad) var(--gutter);
+  border: 0;
+  border-radius: var(--u);
+  background: var(--palett-dimblatt);
+}
+
+.navyta:not(:has(> .navyta__huvud)) .navyta__lank::before {
+  content: none;
+}
+
+.navyta:not(:has(> .navyta__huvud)) .navyta__om {
+  justify-self: end;
+}
+
+.navigator__band {
+  inline-size: max-content;
+  max-inline-size: 100%;
+  border-radius: var(--u);
+}
+
+.samling__rad > button {
+  background: var(--palett-pistage);
+}
+
+.projekt__mosaik .projekt__etikett,
+.projekt__flode summary > .projekt__etikett {
+  background: var(--palett-vete);
+}

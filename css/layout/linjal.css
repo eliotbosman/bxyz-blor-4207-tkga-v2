@@ -1,0 +1,46 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.linjal {
+  --steg: var(--u);
+  --farg: var(--text);
+  margin-inline: var(--margin);
+  margin-block-end: var(--u);
+  block-size: calc(var(--u) * 6);
+  background-image: repeating-linear-gradient(to bottom, var(--farg) 0 var(--stroke), transparent var(--stroke) var(--steg));
+  border-block-end: var(--stroke) solid var(--farg);
+}
+
+.linjal__namn {
+  display: inline-block;
+  padding-inline-end: var(--gutter);
+  background: var(--yta);
+}
+
+.linjal[data-steg="a"] {
+  --steg: var(--a);
+  --farg: var(--matt-baslinje);
+}
+
+.linjal[data-steg="2a"] {
+  --steg: var(--marke);
+  --farg: var(--matt-spaltgap);
+}
+
+.linjal[data-steg="3a"] {
+  --steg: var(--typ-fot);
+  --farg: var(--matt-typ);
+}
+
+.linjal[data-steg="4a"] {
+  --steg: var(--typ-brod);
+  --farg: var(--matt-typ);
+}
+
+.linjal[data-steg="6a"] {
+  --steg: var(--traff);
+  --farg: var(--matt-traff);
+}
+
+.linjal[data-steg="8a"] {
+  --steg: var(--u);
+  --farg: var(--matt-radgap);
+}

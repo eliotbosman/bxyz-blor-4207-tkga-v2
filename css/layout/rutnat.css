@@ -1,0 +1,81 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.rutnat {
+  block-size: var(--falt-block);
+  padding: var(--margin);
+  background: var(--ton-marginal);
+  border: var(--stroke) solid var(--matt-marginal);
+}
+
+.rutnat__falt {
+  --bredd: calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+  display: grid;
+  grid-template-columns: var(--spar);
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--radgap);
+  block-size: 100%;
+  background-color: var(--ton-radgap);
+  background-image: repeating-linear-gradient(to right, transparent 0 var(--bredd), var(--ton-spaltgap) var(--bredd) calc(var(--bredd) + var(--gutter)));
+  outline: var(--stroke) solid var(--matt-marginal);
+}
+
+.rutnat__cell {
+  min-block-size: 0;
+  padding-inline: var(--fyllnad);
+  background: var(--ton-fyllnad);
+  border: var(--stroke) solid var(--matt-spalt);
+}
+
+.rutnat__cell::before {
+  content: "";
+  display: block;
+  block-size: 100%;
+  background: var(--yta);
+  border-inline: var(--stroke) solid var(--matt-fyllnad);
+}
+
+.nyckel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+  margin: var(--margin);
+  margin-block-end: var(--u);
+}
+
+.nyckel__post {
+  padding-inline: var(--fyllnad);
+  border: var(--stroke) solid var(--farg);
+  border-inline-start-width: var(--marke);
+}
+
+.nyckel__post[data-matt="marginal"] {
+  --farg: var(--matt-marginal);
+}
+
+.nyckel__post[data-matt="spalt"] {
+  --farg: var(--matt-spalt);
+}
+
+.nyckel__post[data-matt="spaltgap"] {
+  --farg: var(--matt-spaltgap);
+}
+
+.nyckel__post[data-matt="radgap"] {
+  --farg: var(--matt-radgap);
+}
+
+.nyckel__post[data-matt="fyllnad"] {
+  --farg: var(--matt-fyllnad);
+}
+
+.nyckel__post[data-matt="baslinje"] {
+  --farg: var(--matt-baslinje);
+}
+
+.nyckel__post[data-matt="typ"] {
+  --farg: var(--matt-typ);
+}
+
+.nyckel__post[data-matt="traff"] {
+  --farg: var(--matt-traff);
+}

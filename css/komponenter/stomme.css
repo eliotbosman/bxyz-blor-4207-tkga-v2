@@ -1,0 +1,49 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.stomme {
+  z-index: var(--lager-meny);
+  display: grid;
+  grid-template-columns: var(--spar);
+  column-gap: var(--gutter);
+  align-items: center;
+  block-size: var(--falt-block);
+  padding: var(--margin);
+  pointer-events: none;
+}
+
+.stomme__spalt {
+  position: relative;
+  grid-row: 1;
+  font-family: var(--typsnitt-b);
+  font-size: var(--typ-fot);
+  line-height: calc(var(--typ-fot-hojd) - var(--stroke));
+  pointer-events: auto;
+}
+
+.stomme__spalt:first-of-type {
+  grid-column: 1;
+}
+
+.stomme__spalt:last-of-type {
+  grid-column: -2;
+}
+
+.stomme__rad {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gutter);
+  padding-inline: var(--fyllnad);
+  border-block-end: var(--stroke) solid var(--text);
+}
+
+.stomme__bild {
+  position: absolute;
+  inset-block-end: calc(100% + var(--u));
+  inline-size: 100%;
+  aspect-ratio: var(--ratio-bild);
+  background: var(--linje);
+}
+
+.scen:has(.arkiv__post > summary:is(:hover, :focus-visible)) .stomme__bild {
+  visibility: visible;
+  opacity: 1;
+}

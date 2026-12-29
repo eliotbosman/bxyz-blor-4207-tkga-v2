@@ -1,0 +1,38 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+:root {
+  --rorelse-tid: var(--dur-4);
+  --rorelse-gang: var(--ease-ruta);
+}
+
+[data-rorelse="ton"] {
+  transition: background-color var(--rorelse-tid) var(--rorelse-gang);
+}
+
+[data-rorelse="ton"]:is(:hover, :focus-visible) {
+  background-color: var(--linje);
+}
+
+[data-rorelse="visa"] {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--rorelse-tid) var(--rorelse-gang),
+    visibility var(--rorelse-tid);
+}
+
+[data-rorelse="veck"]::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows var(--rorelse-tid) var(--rorelse-gang),
+    content-visibility var(--rorelse-tid) allow-discrete;
+}
+
+[data-rorelse="veck"][open]::details-content {
+  grid-template-rows: 1fr;
+}
+
+[data-rorelse="veck"] > :not(summary) {
+  min-block-size: 0;
+  overflow: hidden;
+}

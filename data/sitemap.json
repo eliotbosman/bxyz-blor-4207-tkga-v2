@@ -1,0 +1,7 @@
+{
+  "locked": false,
+  "nodes": [
+    { "id": "S0", "route": null, "name": "shared", "parent": null, "menu": false },
+    { "id": "S1", "route": "/", "name": "home", "parent": "S0", "menu": true }
+  ]
+}

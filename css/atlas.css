@@ -1,0 +1,47 @@
+/* BXYZ:..:eliot@bosmanxyz.xyz:..:.www.bosmanxyz.xyz */
+.atlas {
+  block-size: var(--falt-block);
+  overflow-y: auto;
+  padding-block: var(--u) calc(var(--u) + var(--traff) * 4);
+  padding-inline: calc(var(--margin) + round(down, var(--cols) / 8, 1) * (var(--col) + var(--gutter)));
+}
+
+.atlas__delar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--u) * 10)), 1fr));
+  align-items: start;
+  gap: var(--u) var(--gutter);
+}
+
+.atlas__platser {
+  display: grid;
+  gap: var(--gutter);
+  margin-block: var(--gutter);
+}
+
+.atlas__platser a[aria-current="location"] {
+  color: var(--accent);
+}
+
+.atlas__karta {
+  block-size: calc(var(--falt-block) / 2);
+  min-block-size: calc(var(--traff) * 8);
+  isolation: isolate;
+  border: var(--stroke) solid var(--linje);
+  border-radius: var(--a);
+  background: var(--yta);
+  box-shadow: 0 0 var(--baseline) var(--linje-glod);
+  text-shadow: none;
+}
+
+.atlas__karta .leaflet-tile {
+  border-radius: 0;
+}
+
+.atlas__karta .atlas__marke {
+  fill: var(--accent);
+  fill-opacity: 1;
+  stroke: var(--yta);
+  stroke-width: var(--fokus);
+}
+

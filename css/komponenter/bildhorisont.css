@@ -1,0 +1,45 @@
+.bildhorisont {
+  --reglagehojd: 0rem;
+}
+
+.bildhorisont:has(> .bladderreglage:not([hidden])) {
+  --reglagehojd: calc(var(--u) + var(--gutter));
+}
+
+.bildhorisont__remsa {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+
+.bildhorisont__blad {
+  --indrag: clamp(0, calc(var(--cols) - 4), 1);
+  --bildkant: max(var(--kant-inre), calc((var(--col) + var(--margin) + var(--gutter)) * var(--indrag)));
+
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  block-size: max(0rem, calc(var(--falt-block) - var(--kant-start) - var(--kant-slut) - var(--reglagehojd)));
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding-inline: var(--bildkant);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.bildhorisont__blad > img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  border-radius: var(--gutter);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bildhorisont__remsa {
+    scroll-behavior: smooth;
+  }
+}

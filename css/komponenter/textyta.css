@@ -1,0 +1,27 @@
+.textyta {
+  --indrag: clamp(0, calc(var(--cols) - 4), 1);
+
+  padding-inline: calc(var(--margin) * (1 - var(--indrag)));
+
+}
+
+.textyta > * {
+  grid-column: calc(1 + var(--indrag)) / calc(-1 - var(--indrag));
+}
+
+.textyta__rubrik {
+  min-block-size: var(--cell-hojd);
+  padding: var(--baseline) var(--gutter);
+  border-radius: var(--u);
+  background: var(--palett-papper);
+  color: var(--palett-svart);
+  font-size: calc(8 * var(--u));
+  line-height: calc(8 * var(--u));
+
+}
+
+.textyta p {
+  font-size: calc(2 * var(--u));
+  line-height: calc(2 * var(--u));
+  overflow-wrap: anywhere;
+}
